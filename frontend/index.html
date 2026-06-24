@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SmartATM — Accessible Banking</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="kiosk">
+  <header class="kiosk__bar">
+    <div class="wordmark">Smart<span>ATM</span></div>
+    <ol class="steps" id="steps">
+      <li data-step="LANGUAGE_SELECT">Language</li>
+      <li data-step="CARD_INSERT">Card</li>
+      <li data-step="AUTH_PIN">PIN</li>
+      <li data-step="FACE_VERIFY">Verify</li>
+      <li data-step="MAIN_MENU">Menu</li>
+      <li data-step="DONE">Done</li>
+    </ol>
+  </header>
+
+  <main class="kiosk__body">
+    <section class="prompt-panel">
+      <div class="voice-ring" id="voiceRing" aria-hidden="true">
+        <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52"/></svg>
+        <span class="voice-ring__icon">🔊</span>
+      </div>
+      <p class="prompt-text" id="promptText">Connecting…</p>
+      <p class="prompt-sub" id="promptSub"></p>
+    </section>
+
+    <section class="camera-panel">
+      <div class="camera-frame">
+        <video id="video" autoplay playsinline muted></video>
+        <canvas id="overlay"></canvas>
+        <div class="camera-badge" id="cameraBadge">gesture: —</div>
+      </div>
+      <div class="camera-actions">
+        <button id="captureCardBtn" class="ghost-btn" hidden>Check card orientation</button>
+        <button id="enrollFaceBtn" class="ghost-btn" hidden>Enroll KYC photo</button>
+        <button id="verifyFaceBtn" class="ghost-btn" hidden>Verify face</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="judge-panel" id="judgePanel">
+    <button class="judge-toggle" id="judgeToggle">Judge / debug view</button>
+    <pre id="judgeLog"></pre>
+  </footer>
+</div>
+
+
+<script src="i18n.js"></script>
+<script src="gestures.js"></script>
+<script src="face.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
